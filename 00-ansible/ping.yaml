@@ -5,4 +5,4 @@
 
   tasks:
   - name: Ping nodes
-    ansible.buildin.ping:
+    ansible.builtin.ping:
