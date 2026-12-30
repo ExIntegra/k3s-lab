@@ -26,8 +26,8 @@ ansible k3s_cluster -m ping
 Запуск playbooks:
 ```bash
 ansible-playbook ping.yml
-ansible-playbook prepare-hosts.yml --syntax-check
-ansible-playbook prepare-hosts.yml --check --diff -K
-ansible-playbook prepare-hosts.yml -K
+ansible-playbook prepare-hosts.yaml --syntax-check
+ansible-playbook prepare-hosts.yaml --check --diff -K
+ansible-playbook prepare-hosts.yaml -K
 ```
 
