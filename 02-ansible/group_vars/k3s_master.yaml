@@ -1,0 +1,3 @@
+k3s_master_port:
+  - port: "6443"
+    proto: tcp

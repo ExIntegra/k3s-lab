@@ -1,0 +1,31 @@
+options {
+        directory "/var/cache/bind";
+        listen-on port 53 {
+                127.0.0.1;
+                192.168.0.88;
+        };
+
+        listen-on-v6 port 53 {
+                none;
+        };
+
+        allow-query {
+                localhost;
+                192.168.0.0/24;
+        };
+
+        recursion yes;
+
+        allow-recursion {
+                localhost;
+                192.168.0.0/24;
+        };
+
+        dnssec-validation auto;
+        ; переводим запросы на роутер, если запрос не в зоне ответственности сервера bind
+        forwarders {
+                192.168.0.1;
+        };
+
+        forward only;
+};

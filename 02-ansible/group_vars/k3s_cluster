@@ -1,7 +1,7 @@
 ansible_user: user
 ansible_ssh_private_key_file: ~/.ssh/id_ed25519_ansible
 
-ssh_ufw_port: "{{ ansible_port | default(22) }}"
+ssh_port: "{{ ansible_port | default(22) }}"
 
 trusted_ips: "192.168.0.0/24"
 

@@ -1,0 +1,25 @@
+; @ - алиас от exintegra.cluster, то есть домен,
+; который мы прописали в файле инициализации зоны
+@ IN SOA dns-01.exintegra.cluster. admin.exintegra.cluster. (
+    2026122901 ; Serial
+    3600       ; Refresh
+    1800       ; Retry
+    604800     ; Expire
+    86400      ; Minimum
+)
+
+; Name servers, указываем какой DNS-server обслуживает зону
+@ IN NS dns-01
+
+; Infrastructure, указываем IP ответственного за зону
+dns-01      IN A        192.168.0.88
+
+; Kubernetes nodes
+rpi-5-1     IN A        192.168.0.133
+rpi-4-1     IN A        192.168.0.106
+rpi-4-2     IN A        192.168.0.218
+
+; Kubernetes aliases
+control1    IN CNAME    rpi-5-1
+worker1     IN CNAME    rpi-4-1
+worker2     IN CNAME    rpi-4-2

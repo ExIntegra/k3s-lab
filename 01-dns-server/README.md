@@ -2,7 +2,7 @@
 
 ```bash
 apt install bind9
-namev -v #версия bind9
+namev -v
 systemctl start named
 systemctl enable named
 systemctl status named
