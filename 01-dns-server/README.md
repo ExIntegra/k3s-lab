@@ -2,7 +2,7 @@
 
 ```bash
 apt install bind9
-namev -v
+named -v
 systemctl start named
 systemctl enable named
 systemctl status named
@@ -118,7 +118,7 @@ dig www.youtube.com
 
 Чтобы временно прописать DNS-server на Rpi достаточно изменить:
 ```bash
-/etc/resolv.cond
+/etc/resolv.conf
 nameserver ip_dns_server
 ```
 

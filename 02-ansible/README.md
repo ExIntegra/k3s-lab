@@ -15,7 +15,7 @@ ansible-inventory --graph
 Генерируем ключ:
 ```bash
 ssh-keygen -t ed25519 -C "ansible-controller" -f ~/.ssh/id_ed25519_ansible
-ssh-copy-id -i ~/.ssh/id_ed25519_ansible.pub user@rpi-5-1
+ssh-copy-id -i ~/.ssh/id_ed25519_ansible.pub exintegra@rpi-5-1
 ssh-copy-id -i ~/.ssh/id_ed25519_ansible.pub user@rpi-4-1
 ssh-copy-id -i ~/.ssh/id_ed25519_ansible.pub user@rpi-4-2
 ```
@@ -25,9 +25,9 @@ ansible k3s_cluster -m ping
 ```
 Запуск playbooks:
 ```bash
-ansible-playbook ping.yml
-ansible-playbook prepare-hosts.yml --syntax-check
-ansible-playbook prepare-hosts.yml --check --diff -K
-ansible-playbook prepare-hosts.yml -K
+ansible-playbook ping.yaml
+ansible-playbook prepare-hosts.yaml --syntax-check
+ansible-playbook prepare-hosts.yaml --check --diff -K
+ansible-playbook prepare-hosts.yaml -K
 ```
 

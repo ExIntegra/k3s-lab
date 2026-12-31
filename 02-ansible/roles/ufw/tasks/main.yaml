@@ -36,12 +36,13 @@
     src: "{{ item }}"
   loop: "{{ k3s_pod_and_service_network }}"
 
-- name: Allow k3s master port
+- name: Allow K3s master port
   community.general.ufw:
     port: "{{ k3s_master_port.port }}"
     proto: "{{ k3s_master_port.proto }}"
     rule: allow
-    src: '{{ trusted_ips }}'
+    src: "{{ trusted_ips }}"
+  when: "'k3s_master' in group_names"
 
 - name: Enable ufw
   community.general.ufw:
