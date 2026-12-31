@@ -1,0 +1,16 @@
+$TTL 86400
+
+@ IN SOA dns-01.exintegra.cluster. admin.exintegra.cluster. (
+    2026122901 ; Serial
+    3600       ; Refresh
+    1800       ; Retry
+    604800     ; Expire
+    86400      ; Minimum
+)
+
+@       IN NS       dns-01.exintegra.cluster.
+
+88      IN PTR      dns-01.exintegra.cluster.
+133     IN PTR      rpi-5-1.exintegra.cluster.
+106     IN PTR      rpi-4-1.exintegra.cluster.
+218     IN PTR      rpi-4-2.exintegra.cluster.

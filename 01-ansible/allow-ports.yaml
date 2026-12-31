@@ -1,0 +1,48 @@
+---
+- name: Install ufw
+  ansible.builtin.apt:
+    name: ufw
+    state: present
+    update_cache: true
+
+- name: Default deny incoming
+  community.general.ufw:
+    direction: incoming
+    default: deny
+
+- name: Default allow outgoing
+  community.general.ufw:
+    direction: outgoing
+    default: allow
+
+- name: Allow ssh-port
+  community.general.ufw:
+    port: '{{ ssh_port }}'
+    proto: tcp
+    rule: allow 
+    src: '{{ trusted_ips }}'
+
+- name: Allow k3s-ports
+  community.general.ufw:
+    port: "{{ item.port }}"
+    proto: "{{ item.proto }}"
+    rule: allow
+    src: '{{ trusted_ips }}'
+  loop: "{{ k3s_ports }}"
+
+- name: Allow K3s internal networks
+  community.general.ufw:
+    rule: allow
+    src: "{{ item }}"
+  loop: "{{ k3s_pod_and_service_network }}"
+
+- name: Allow k3s master port
+  community.general.ufw:
+    port: "{{ k3s_master_port.port }}"
+    proto: "{{ k3s_master_port.proto }}"
+    rule: allow
+    src: '{{ trusted_ips }}'
+
+- name: Enable ufw
+  community.general.ufw:
+    state: enabled
